@@ -64,9 +64,20 @@ def load_data(path):
     return {label: [tuple(p) for p in points]
             for label, points in raw.items()}
 
+DATA_FILE = "data.json"
+
 def main():
-    points={}
-    r_point(points)
+    points = load_data(DATA_FILE)
+    if points is not None:
+        total = sum(len(p) for p in points.values())
+        answer = input(f"Найдена сохранённая выборка ({total} точек). "
+                       "Использовать? (y/n): ")
+        if answer.strip().lower() != "y":
+            points = None
+    if points is None:
+        points = {}
+        r_point(points)
+        save_data(points, DATA_FILE)
     print(points)
     counts=count(points)
     print(counts)
