@@ -49,6 +49,15 @@ def neighbours(data, point, k, metric='euclid'):
         b.setdefault(key,[]).append(dist)
     return b
 
+def read_metric():
+    print('Выберите метрику расстояния: 1 - евклидова, 2 - манхэттенская')
+    choice = input('Введите 1 или 2: ')
+    while choice not in ('1', '2'):
+        choice = input('Ошибка. Введите 1 или 2: ')
+    if choice == '2':
+        return 'manhattan'
+    return 'euclid'
+
 def save_data(data, path):
     """Сохраняет выборку в JSON-файл."""
     plain = {label: [list(p) for p in points]
@@ -89,7 +98,9 @@ def main():
     k_koord=total_k[0]
     k=total_k[1]
     print('Координаты точки без класса:', k_koord, 'количество искомых точек рядом:', k)
-    neib=neighbours(points,k_koord,k)
+    metric=read_metric()
+    print('Метрика:', metric)
+    neib=neighbours(points,k_koord,k,metric)
     print(neib)
     print('Ближайшие соседи точки', k_koord, ':')
     for key, value in neib.items():
