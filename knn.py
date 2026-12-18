@@ -31,15 +31,17 @@ def read_k(total):
         return koord, k
     else: return koord, k
 
-def distance(p1, p2):
+def distance(p1, p2, metric='euclid'):
+    if metric == 'manhattan':
+        return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])
     d = (p1[0] - p2[0]) ** 2 + (p1[1] - p2[1]) ** 2
     return d
 
-def neighbours(data, point, k):
+def neighbours(data, point, k, metric='euclid'):
     a=[]
     for key, i in data.items():
         for j in i:
-            a.append(((distance(j,point), j),key))
+            a.append(((distance(j,point,metric), j),key))
     a.sort()
     a=a[:k]
     b={}
